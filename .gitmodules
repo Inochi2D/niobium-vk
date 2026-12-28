@@ -1,0 +1,16 @@
+[submodule "subprojects/nuvk"]
+	path = subprojects/nuvk
+	url = git@github.com:Inochi2D/nuvk.git
+[submodule "subprojects/nurt"]
+	path = subprojects/nurt
+	url = git@github.com:Inochi2D/nurt.git
+[submodule "subprojects/nulib"]
+	path = subprojects/nulib
+	url = git@github.com:Inochi2D/nulib.git
+[submodule "subprojects/numem"]
+	path = subprojects/numem
+	url = git@github.com:Inochi2D/numem.git
+[submodule "subprojects/niobium"]
+	path = subprojects/niobium
+	url = git@github.com:Inochi2D/niobium.git
+	branch = refactor

@@ -1,0 +1,36 @@
+.dub
+docs.json
+__dummy.html
+docs/
+*.exe
+*.pdb
+*.o
+*.obj
+*.lst
+*.dll
+*.dylib
+*.so
+*.a
+
+# dub-specific
+dub.selections.json
+__dummy_docs/
+test/
+
+# Redub Junk
+.ldc2_cache
+
+# Other Junk
+.DS_Store
+.vscode/
+
+# Output examples
+*.png
+
+# Meson stuff
+subprojects/*
+.wraplock
+
+# Meson & dub build artifacts.
+build/
+out/
