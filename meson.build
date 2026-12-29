@@ -40,6 +40,7 @@ niovk_sources = files(
 	'src/niovk/common/texture.d',
 	'src/niovk/common/buffer.d',
 	'src/niovk/common/shader.d',
+	'src/niovk/common/surface.d',
 	'src/niovk/common/rc.d',
 
 	# niovk.vk13

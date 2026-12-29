@@ -137,6 +137,32 @@ public:
     }
 
     /**
+        Attempts to create a texture view.
+
+        Params:
+            device =    The device that will own the texture.
+            desc =      The descriptor for the texture.
+            allocator = The allocator for the texture.
+
+        Returns:
+            A new $(D NvkTexture) on success,
+            $(D null) on failure.
+    */
+    static NvkTextureView tryCreateView(NvkDevice device, VkImage image,
+                                        NioTextureDescriptor desc) {
+        auto createInfo = VkImageViewInfo(
+            format: desc.format,
+            type: desc.type,
+            baseLevel: 0,
+            levels: desc.levels,
+            baseSlice: 0,
+            slices: desc.slices
+        );
+        auto view = .tryCreateImageView(device.handle, image, createInfo);
+        return view ? nogc_new!NvkTextureView(null, createInfo, view) : null;
+    }
+
+    /**
         Attempts to create a texture.
 
         Params:
@@ -287,6 +313,7 @@ private:
     VkImageViewInfo         desc_;
     NvkTexture              parent_;
     VkImageView             view_;
+    VkImageLayout           layout_;
 
     void onLabelSet(string label) {
         this.setDebugName(VK_OBJECT_TYPE_IMAGE_VIEW, view_, label);
@@ -296,6 +323,14 @@ public:
 
     /// Implements NioDeviceObject and RefCounted.
     mixin DeviceObjectImpl!();
+
+    /**
+        Underlying Vulkan Image Layout.
+    */
+    final @property VkImageLayout layout() => layout_;
+    final @property void layout(VkImageLayout value) {
+        layout_ = value;
+    }
 
     /**
         The pixel format of the texture.

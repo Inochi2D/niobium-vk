@@ -13,6 +13,7 @@ module niovk.common.device;
 import niovk.common.buffer;
 import niovk.common.texture;
 import niovk.common.shader;
+import niovk.common.surface;
 import niobium;
 import numem;
 import nulib;
@@ -145,7 +146,7 @@ public:
     /**
         Low level handle for the physical device.
     */
-    final @property VkPhysicalDevice vkPhysicalDevice() => deviceInfo_.device;
+    final @property VkPhysicalDevice physicalDevice() => deviceInfo_.device;
 
     /**
         The device's allocator.
@@ -230,6 +231,20 @@ private:
     }
 
 public:
+
+    /**
+        Creates a new surface to render to.
+
+        Params:
+            desc = Descriptor for the surface.
+
+        Returns:
+            A new $(D NioSurface) on success,
+            $(D null) otherwise.
+    */
+    override NioSurface createSurface(NioSurfaceDescriptor desc) {
+        return NvkSurface.tryCreateSurface(this, desc);
+    }
 
     /**
         Creates a new buffer.

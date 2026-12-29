@@ -21,6 +21,9 @@ import vulkan.loader;
 import vulkan.core;
 import vulkan.ext.debug_utils;
 
+import vulkan.khr.surface;
+import vulkan.khr.swapchain;
+
 /**
     Vulkan Niobium Driver.
 */
@@ -99,6 +102,8 @@ public:
     */
     this(VkInstance handle, VkApplicationInfo appInfo) {
         handle.loadProcs(debugUtils_);
+        handle.loadProcs(surfaceProcs_);
+        handle.loadProcs(swapchainProcs_);
         this.handle_ = handle;
         this.appInfo_ = appInfo;
         this.initDeviceFactories();
@@ -155,8 +160,29 @@ public:
             debugUtils_.vkCmdEndDebugUtilsLabelEXT(buffer);
         }
     }
-}
 
+
+
+
+    //-----------------------------------------------------------------------//
+    //                            Surfaces & Swapchains
+    //-----------------------------------------------------------------------//
+private:
+    VK_KHR_surface surfaceProcs_;
+    VK_KHR_swapchain swapchainProcs_;
+
+public:
+
+    /**
+        Gets the vulkan surface procedures.
+    */
+    VK_KHR_surface getSurfaceProcs() => surfaceProcs_;
+
+    /**
+        Gets the vulkan swapchain procedures.
+    */
+    VK_KHR_swapchain getSwapchainProcs() => swapchainProcs_;
+}
 
 
 
